@@ -1,0 +1,25 @@
+/* One style, readable on both the mint packed row and the amber unsure
+   callout: its own opaque surface plus an ink border, so it never depends
+   on what sits behind it. */
+.chip {
+  flex: 0 0 auto;
+  padding: 3px var(--space-3);
+
+  font-size: 13px;
+  font-weight: var(--weight-bold);
+  line-height: 1.5;
+  white-space: nowrap;
+  color: var(--ink);
+
+  background: var(--surface);
+  border: 2px solid var(--ink);
+  border-radius: var(--radius-pill);
+}
+
+@media (max-width: 560px) {
+  .chip {
+    font-size: 12px;
+    padding: 2px var(--space-2);
+    white-space: normal;
+  }
+}

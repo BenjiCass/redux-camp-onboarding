@@ -1,0 +1,89 @@
+.packing {
+  position: relative;
+  min-height: 100vh;
+  /* Generous side padding so the washed backdrop reads as a backdrop and
+     not as a stripe down the edges. */
+  padding: var(--space-6) var(--space-7) var(--space-8);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-6);
+}
+
+/* ---- Full-bleed washed context photo, behind everything.
+
+   Matches the Postcard's backdrop treatment. Decorative only: the panels
+   above keep their own opaque surfaces, so no text ever sits on the photo
+   and no contrast check depends on it. ---- */
+.packing__backdrop {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Panels sit above the backdrop without a z-index race. */
+.packing__stage,
+.packing__pool {
+  position: relative;
+  width: 100%;
+}
+
+/* ---- Suitcase card — a contained card, not a full-width band, so the
+       backdrop stays visible around it ---- */
+.packing__stage {
+  max-width: 720px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-4);
+
+  padding: var(--space-5);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.packing__count {
+  margin: var(--space-3) 0 0;
+  font-size: var(--text-item-label-size);
+  font-weight: var(--weight-bold);
+  color: var(--ink);
+}
+
+/* ---- Pool panel ---- */
+.packing__pool {
+  max-width: 1080px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-5);
+
+  padding: var(--space-5);
+  background: var(--surface);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-card);
+}
+
+/* The card that follows the pointer during a drag. */
+.packing__overlay {
+  cursor: grabbing;
+  transform: rotate(-3deg);
+  filter: drop-shadow(0 12px 24px rgba(26, 26, 26, 0.28));
+}
+
+@media (max-width: 720px) {
+  .packing {
+    padding: var(--space-5) var(--space-4) var(--space-7);
+    gap: var(--space-5);
+  }
+
+  .packing__pool {
+    gap: var(--space-4);
+  }
+}

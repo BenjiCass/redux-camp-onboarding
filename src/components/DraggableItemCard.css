@@ -1,0 +1,25 @@
+.draggable {
+  cursor: grab;
+  touch-action: none; /* required so pointer drags aren't stolen by scrolling */
+  border-radius: var(--radius-chip);
+}
+
+.draggable:active {
+  cursor: grabbing;
+}
+
+/* The original stays in place as a ghost while the DragOverlay follows the
+   pointer, so the pool never reflows mid-drag. */
+.draggable--dragging {
+  opacity: 0.35;
+}
+
+/* Packed items lock in for the round. */
+.draggable--locked {
+  cursor: default;
+}
+
+.draggable:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}

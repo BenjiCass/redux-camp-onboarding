@@ -1,0 +1,82 @@
+.feedback {
+  /* Height is reserved so the layout doesn't jump when feedback appears
+     or clears — important when the next drop is only a second away. */
+  min-height: 92px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.feedback__bubble {
+  margin: 0;
+  max-width: 46ch;
+  padding: var(--space-4) var(--space-5);
+
+  /* Badge and text are one centred unit, not two independently-placed
+     elements. Box size and position are unchanged — this only moves the
+     content inside it. */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-3);
+
+  font-size: var(--text-feedback-size);
+  font-weight: var(--text-feedback-weight);
+  line-height: var(--text-feedback-line);
+
+  border: 3px solid transparent;
+  border-radius: var(--radius-lg);
+  text-wrap: balance;
+}
+
+/* Wrapping copy centres under itself rather than running ragged-right.
+   Needed as its own element: the text was previously a bare node, which
+   text-align had nothing to attach to. */
+.feedback__text {
+  text-align: center;
+}
+
+/* ---- Correct: mint fill, dark ink. ---- */
+.feedback__bubble--correct {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--ink);
+}
+
+/* ---- Round complete: the in-place acknowledgement beat that replaces the
+       feedback line when the fourth correct item lands. Mint, like a correct
+       answer, but weightier. Never its own screen. ---- */
+.feedback__bubble--complete {
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--ink);
+  font-weight: var(--weight-heavy);
+}
+
+/* ---- Decoy: maroon outline + badge, white surface.
+       Never a full-surface maroon wash. ---- */
+.feedback__bubble--decoy {
+  background: var(--surface);
+  border-color: var(--maroon);
+  color: var(--maroon);
+}
+
+.feedback__badge {
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+
+  background: var(--badge-fill);
+  color: var(--maroon);
+  border: 2px solid var(--maroon);
+  border-radius: var(--radius-pill);
+}
+
+@media (max-width: 720px) {
+  .feedback__bubble {
+    font-size: 19px;
+    padding: var(--space-3) var(--space-4);
+  }
+}

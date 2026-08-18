@@ -1,0 +1,89 @@
+/* ============================================================
+   Design tokens — Redux: Camp Onboarding, Packing Challenge
+
+   Precedence rule (see docs/BUILD_BRIEF.md):
+   The BUILD_BRIEF wins on anything it explicitly specifies —
+   colour, component states, mechanics, layout. The _ds export
+   fills only the gaps the brief leaves open — per-role type
+   scale, spacing, radii, shadows.
+   ============================================================ */
+
+:root {
+  /* ---- The five locked brand tokens. No additions. ---- */
+  --red:      #C72C41;  /* solid = primary action, outline = secondary       */
+  --mint:     #A8D8B9;  /* Correct / Selected. Dark text on this, never white */
+  --amber:    #E6AC3B;  /* download action + SuitcaseDropZone Active outline  */
+  --maroon:   #4A1015;  /* Incorrect/Decoy — outline + badge ONLY, no wash    */
+  --offwhite: #F2F2F2;  /* background                                         */
+
+  /* ---- Support values from the Decisions Log contrast table.
+         Not new brand colours — these are the measured pairings. ---- */
+  --ink:        #1a1a1a;  /* on mint 10.9:1, on amber 8.6:1                 */
+  --badge-fill: #FFEAEA;  /* maroon on this = 13.2:1. Incorrect badge only. */
+
+  /* Neutral surface/border for the Default item state. Greyscale, not a
+     brand colour — the brief specifies no fill for Default. */
+  --surface:      #FFFFFF;
+  --border:       #D8D8D8;
+  --border-heavy: #BFBFBF;
+
+  /* ---- Type. Gap-fill from _ds: the brief names the typeface and a
+         default weight but no per-role scale. ---- */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  --weight-regular:  400;
+  --weight-medium:   500;
+  --weight-semibold: 600;
+  --weight-bold:     700;
+  --weight-heavy:    800;
+
+  /* No postcard heading role. The Copy Set supplies one body line per round
+     and no heading; confirmed 15 Aug 2026 that none gets added — photo, body
+     and CTA carry the context without extra reading load. The
+     --text-postcard-heading-* tokens were removed rather than left dead. */
+
+  --text-postcard-body-size:   26px;
+  --text-postcard-body-line:   1.4;
+  --text-postcard-body-weight: var(--weight-medium);
+
+  --text-feedback-size:   24px;
+  --text-feedback-line:   1.35;
+  --text-feedback-weight: var(--weight-semibold);
+
+  --text-button-size:   22px;
+  --text-button-line:   1;
+  --text-button-weight: var(--weight-bold);
+
+  --text-item-label-size:   17px;
+  --text-item-label-weight: var(--weight-bold);
+
+  --text-eyebrow-size:     15px;
+  --text-eyebrow-weight:   var(--weight-bold);
+  --text-eyebrow-tracking: 0.08em;
+
+  /* ---- Spacing. Gap-fill from _ds. ---- */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 64px;
+  --space-9: 96px;
+
+  /* ---- Radii + shadow. Gap-fill from _ds. ---- */
+  --radius-sm:   12px;
+  --radius-md:   20px;
+  --radius-lg:   32px;
+  --radius-chip: 28px;
+  --radius-pill: 999px;
+
+  --shadow-card:          0 2px 0 rgba(26, 26, 26, 0.06), 0 8px 20px rgba(26, 26, 26, 0.08);
+  --shadow-button:        0 3px 0 rgba(26, 26, 26, 0.18);
+  --shadow-button-active: 0 1px 0 rgba(26, 26, 26, 0.18);
+
+  /* ---- Accessibility floor. SC 2.5.8 requires 24x24 CSS px minimum;
+         item cards are far larger, this is the guard for small controls. ---- */
+  --min-target: 24px;
+}

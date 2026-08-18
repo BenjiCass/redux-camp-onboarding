@@ -1,0 +1,15 @@
+.screen {
+  min-height: 100vh;
+  padding: var(--space-7) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.screen__inner {
+  width: 100%;
+  /* Wider than the old 820px cap: the artwork is a two-column composition,
+     so the message column only gets ~44% of the card's width. A larger card
+     keeps that column wide enough for the body copy at full size. */
+  max-width: 1040px;
+}

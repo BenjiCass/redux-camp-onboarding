@@ -1,0 +1,55 @@
+.btn {
+  /* Comfortably clears the SC 2.5.8 24x24 floor. */
+  min-height: 52px;
+  min-width: var(--min-target);
+  padding: var(--space-3) var(--space-6);
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-family: var(--font-sans);
+  font-size: var(--text-button-size);
+  font-weight: var(--text-button-weight);
+  line-height: var(--text-button-line);
+
+  border-radius: var(--radius-pill);
+  border: 3px solid transparent;
+  cursor: pointer;
+
+  box-shadow: var(--shadow-button);
+  transition: transform 100ms ease, box-shadow 100ms ease, background-color 140ms ease;
+}
+
+.btn:active {
+  transform: translateY(2px);
+  box-shadow: var(--shadow-button-active);
+}
+
+.btn:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* ---- Primary: solid red, white label. ---- */
+.btn--primary {
+  background: var(--red);
+  border-color: var(--red);
+  color: #FFFFFF;
+}
+
+/* ---- Secondary: red outline. Label is 22px bold, i.e. large text, so the
+       4.85:1 measurement on off-white clears the 3:1 large-text threshold. ---- */
+.btn--secondary {
+  background: transparent;
+  border-color: var(--red);
+  color: var(--red);
+}
+
+/* ---- Download: amber with dark ink. Amber is reserved for this action
+       and the SuitcaseDropZone Active outline. Never white text on amber. ---- */
+.btn--download {
+  background: var(--amber);
+  border-color: var(--amber);
+  color: var(--ink);
+}
