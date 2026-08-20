@@ -8,6 +8,22 @@
   display: flex;
   flex-direction: column;
   align-items: center;
+
+  /* Column flex, so the axes are swapped relative to the Postcard screen's
+     row-flex .screen: align-items handles horizontal here, justify-content
+     handles vertical. Without this the content sat at flex-start (top).
+
+     `safe` is precautionary, not load-bearing today: because this container
+     uses min-height rather than a fixed height it grows to fit its content,
+     leaving no free space to mis-distribute, and plain `center` measures
+     identically at short viewports. `safe` keeps that true if the height ever
+     becomes fixed or overflow is clipped, where centred flex would push the
+     top out of reach — a scroll container only exposes overflow at its end
+     edge. The unprefixed `center` above is the fallback for engines that
+     don't parse `safe`. */
+  justify-content: center;
+  justify-content: safe center;
+
   gap: var(--space-6);
 }
 

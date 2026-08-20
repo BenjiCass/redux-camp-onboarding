@@ -76,7 +76,13 @@ flagged 14 Aug 2026, not actioned, so Phase 1 keeps the original art untouched.
 
 ---
 
----
+## 3. Packing screen optical centring — will not fix
+
+**18 Aug 2026.** `.packing` carries asymmetric vertical padding (`--space-6` top, `--space-8`
+bottom), so once the container was vertically centred the content sits ~16px above true optical
+centre — the flex centring is exact, the visual gap is not. Cosmetic nicety only.
+**Ben has confirmed this does not need fixing. Do not action.** Recorded so the measurement
+isn't rediscovered later and mistaken for a centring bug.
 
 ## Resolved
 
